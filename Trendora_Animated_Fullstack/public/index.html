@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5f0">
+  <meta name="description" content="Discover considered everyday fashion, new-season styles and curated outfit sets at Trendora. Find your style, made for every day.">
+  <meta property="og:title" content="TRENDORA — Find your everyday">
+  <meta property="og:description" content="New season. New perspective. Discover your next favourite look.">
+  <meta property="og:type" content="website">
+  <title>TRENDORA — Find your everyday</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css?v=2">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="/app.js?v=2" defer></script>
+</head>
+<body>
+  <div class="announcement"><span>THE NEW-SEASON EDIT</span><span>Thoughtful style, every day</span></div>
+  <header class="site-header">
+    <a class="wordmark" href="#home" aria-label="Trendora home">TREN<span>DORA</span><i>.</i></a>
+    <button class="mobile-menu" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="#shop">New arrivals</a><a href="#shop" data-category="Women">Women</a>
+      <a href="#shop" data-category="Men">Men</a><a href="#story">Our edit</a>
+    </nav>
+    <div class="header-actions">
+      <label class="search-wrap"><span aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="Search styles" autocomplete="off" aria-label="Search products" list="searchSuggestions">
+        <datalist id="searchSuggestions"></datalist>
+      </label>
+      <button class="header-link" id="wishlistToggle" aria-pressed="false" aria-label="Show wishlist">♡ <span class="desktop-label">Saved</span><b id="wishlistCount">0</b></button>
+      <button class="header-link bag-link" id="cartToggle" aria-label="Open shopping bag">Bag <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow">A LITTLE MORE YOU, EVERY DAY</p>
+        <h1 id="heroTitle">Wear what<br>feels like <em>you.</em></h1>
+        <p class="hero-description">Easy pieces, considered details and outfits that move with you. Meet the new-season collection.</p>
+        <a class="button button-dark" href="#shop">DISCOVER YOUR STYLE <span aria-hidden="true">↗</span></a>
+        <div class="hero-note"><span class="note-line"></span><span>NEW SEASON · 2026</span></div>
+      </div>
+      <div class="hero-image" role="img" aria-label="Modern fashion editorial featuring the new season collection">
+        <div class="hero-caption"><span>01 / THE EVERYDAY EDIT</span><span>Designed to be worn on repeat</span></div>
+      </div>
+      <span class="hero-side-note" aria-hidden="true">STYLE YOUR OWN STORY</span>
+    </section>
+
+    <section class="value-strip" aria-label="Shopping highlights">
+      <span>NEW SEASON COLLECTION</span><span class="value-dot">✳</span>
+      <span>TRENDING STYLES</span><span class="value-dot">✳</span>
+      <span>NEW ARRIVALS</span><span class="value-dot">✳</span>
+      <span>BEST SELLERS</span><span class="value-dot">✳</span>
+      <span>EVERYDAY FASHION</span>
+    </section>
+
+    <section class="collection-section" id="shop" aria-labelledby="collectionTitle">
+      <div class="section-heading">
+        <div><p class="eyebrow">FIND YOUR NEXT FAVOURITE</p><h2 id="collectionTitle">The latest <em>edit</em></h2></div>
+        <p class="price-note">Single pieces ₹399 / ₹499 <span>·</span> Outfit sets ₹699 / ₹799</p>
+      </div>
+      <div class="shop-toolbar">
+        <div class="filter-pills" role="group" aria-label="Filter by collection">
+          <button class="filter-pill active" data-filter="All">All styles</button>
+          <button class="filter-pill" data-filter="Women">Women</button>
+          <button class="filter-pill" data-filter="Men">Men</button>
+          <button class="filter-pill" data-filter="Ethnic">Ethnic</button>
+          <button class="filter-pill" data-filter="Casual">Everyday</button>
+          <button class="filter-pill" data-filter="Trending">Trending</button>
+          <button class="filter-pill" data-filter="New Arrivals">New arrivals</button>
+          <button class="filter-pill" data-filter="Best Sellers">Best sellers</button>
+          <button class="filter-pill" data-filter="Wishlist">Saved <span id="savedFilterCount">0</span></button>
+        </div>
+        <div class="select-filters">
+          <label>Size <select id="sizeFilter" aria-label="Filter by size"><option value="">All sizes</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select></label>
+          <label>Price <select id="priceFilter" aria-label="Filter by price"><option value="">Any price</option><option value="499">Up to ₹499</option><option value="699">Up to ₹699</option><option value="799">Up to ₹799</option></select></label>
+          <label>Sort <select id="sortFilter" aria-label="Sort products"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name</option></select></label>
+        </div>
+      </div>
+      <p class="results-line" id="resultsLine" aria-live="polite">Finding your favourites…</p>
+      <div class="product-grid" id="products" aria-live="polite" aria-busy="true">
+        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+      </div>
+      <div class="empty-state" id="emptyState" hidden><span>♡</span><h3>No styles found just yet</h3><p>Try a different search or update your filters.</p><button class="button button-outline" id="clearFilters">CLEAR FILTERS</button></div>
+    </section>
+
+    <section class="story-section" id="story">
+      <div class="story-photo" role="img" aria-label="A look from the Trendora everyday fashion collection"></div>
+      <div class="story-copy"><p class="eyebrow">STYLE THAT STAYS WITH YOU</p><h2>More than a<br>moment. <em>Your everyday.</em></h2><p>Good style is the one that feels right again tomorrow. Explore versatile silhouettes, easy layers and little details that make a look your own.</p><a href="#shop" class="text-link">EXPLORE EVERYDAY FASHION <span aria-hidden="true">↗</span></a></div>
+    </section>
+
+    <section class="recent-section" id="recentSection" hidden>
+      <div class="section-heading compact"><div><p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p><h2>Recently <em>viewed</em></h2></div></div>
+      <div class="product-grid recent-grid" id="recentProducts"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="footer-main">
+      <div class="footer-brand"><a class="wordmark wordmark-light" href="#home">TREN<span>DORA</span><i>.</i></a><p>Wear your vibe.<br>Find your everyday.</p></div>
+      <div><h3>EXPLORE</h3><a href="#shop" data-category="Women">Women</a><a href="#shop" data-category="Men">Men</a><a href="#shop">New arrivals</a></div>
+      <div><h3>NEED TO KNOW</h3><p>Prepaid orders only.<br>Cash on Delivery is unavailable.</p><p>Single pieces ₹399 / ₹499<br>Outfit sets ₹699 / ₹799</p></div>
+      <div class="social-links"><h3>FOLLOW YOUR FEELING</h3><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Trendora on Instagram">Instagram ↗</a><a href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer" aria-label="Trendora on Pinterest">Pinterest ↗</a><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Trendora on Facebook">Facebook ↗</a></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="year"></span> TRENDORA. ALL STYLE, ALL SEASON.</span><a href="/admin.html">Admin</a><span>UPI payments · Secure checkout</span></div>
+  </footer>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag" aria-hidden="true">
+    <div class="drawer-head"><div><p class="eyebrow">YOUR PICKS</p><h2>Your bag <span id="drawerCount">(0)</span></h2></div><button class="close-button" data-close-drawer aria-label="Close shopping bag">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-empty" id="cartEmpty"><span>✳</span><h3>Your bag is taking a breather</h3><p>Find something that feels like you.</p><button class="button button-dark" data-close-drawer>EXPLORE STYLES</button></div>
+    <div class="cart-summary" id="cartSummary"><div><span>Subtotal</span><strong id="cartSubtotal">₹0</strong></div><p>Delivery details and final amount confirmed at checkout.</p><button class="button button-dark full-button" id="checkoutButton">CONTINUE TO CHECKOUT <span>→</span></button></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <dialog class="detail-dialog" id="detailDialog" aria-labelledby="detailName">
+    <button class="close-button dialog-close" data-close-detail aria-label="Close product details">×</button>
+    <div class="detail-content" id="detailContent"></div>
+  </dialog>
+
+  <dialog class="checkout-dialog" id="checkoutDialog" aria-labelledby="checkoutTitle">
+    <button class="close-button dialog-close" data-close-checkout aria-label="Close checkout">×</button>
+    <div class="checkout-content">
+      <p class="eyebrow">ALMOST YOURS</p><h2 id="checkoutTitle">Delivery details</h2>
+      <p class="checkout-intro">Where should your new favourites find you?</p>
+      <div class="checkout-items" id="checkoutItems"></div>
+      <form id="addressForm">
+        <div class="address-grid">
+          <label>Full name<input name="name" required minlength="2" maxlength="180" autocomplete="name" placeholder="Your full name"></label>
+          <label>Mobile number<input name="phone" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" autocomplete="tel" placeholder="10-digit number"></label>
+          <label class="wide">Full delivery address<textarea name="street" required minlength="2" maxlength="180" rows="2" autocomplete="street-address" placeholder="House number, street and area"></textarea></label>
+          <label>City<input name="city" required minlength="2" maxlength="180" autocomplete="address-level2" placeholder="City"></label>
+          <label>State<input name="state" required minlength="2" maxlength="180" autocomplete="address-level1" placeholder="State"></label>
+          <label>PIN code<input name="pin" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="postal-code" placeholder="6-digit PIN"></label>
+          <label>Landmark <span class="optional">(optional)</span><input name="landmark" maxlength="180" placeholder="Nearby landmark"></label>
+        </div>
+        <div class="checkout-total"><span>Order total</span><strong id="checkoutTotal">₹0</strong></div>
+        <div class="payment-choice prepaid-choice"><span class="payment-mark">✓</span><span><strong>UPI · Prepaid</strong><small>Pay securely using your UPI app</small></span><b>SELECTED</b></div>
+        <div class="payment-choice cod-choice" aria-disabled="true"><span class="payment-mark">—</span><span><strong>Cash on Delivery</strong><small>Not available at this time</small></span><b>UNAVAILABLE</b></div>
+        <p class="form-error" id="checkoutError" role="alert"></p>
+        <button class="button button-dark full-button" type="submit" id="placeOrderButton">SAVE ADDRESS & CONTINUE TO UPI <span>→</span></button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="payment-dialog" id="paymentDialog" aria-labelledby="paymentTitle">
+    <button class="close-button dialog-close" data-close-payment aria-label="Close payment details">×</button>
+    <div class="payment-content">
+      <p class="eyebrow">PREPAID CHECKOUT</p><h2 id="paymentTitle">One last step.</h2>
+      <p class="payment-intro">Scan the QR code or open your UPI app. Confirm the payee and amount in your app before sending.</p>
+      <div class="order-reference">ORDER <strong id="orderReference"></strong></div>
+      <div class="payment-total">₹<span id="paymentTotal"></span></div>
+      <div class="qr-code" id="dynamicQr" aria-label="UPI payment QR code"></div>
+      <p class="payee-line">Pay to <strong>GOURAV SARATHE</strong><br><span>gsarathe58@ybl</span></p>
+      <a class="button button-dark full-button" id="upiPayLink" href="#">OPEN UPI APP <span>↗</span></a>
+      <p class="payment-notice">Your order is saved as payment pending. A QR scan or payment link does not verify payment. Your order is confirmed only after the merchant independently verifies settlement.</p>
+      <button class="text-link payment-done" data-close-payment>GOT IT</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

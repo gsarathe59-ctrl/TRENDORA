@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f7f5f0">
+  <title>Trendora Admin</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css?v=2">
+  <link rel="stylesheet" href="/admin.css?v=2">
+  <script src="/admin.js?v=2" defer></script>
+</head>
+<body class="admin-body">
+  <header class="site-header admin-header">
+    <a class="wordmark" href="/">TREN<span>DORA</span><i>.</i></a>
+    <span class="admin-label">STORE MANAGEMENT</span>
+    <a class="header-link" href="/">BACK TO STORE ↗</a>
+  </header>
+  <main class="admin-main">
+    <section class="admin-login" id="loginPanel">
+      <p class="eyebrow">PRIVATE STORE ACCESS</p>
+      <h1>Welcome back.</h1>
+      <p>Enter your store admin token to manage orders, products and stock.</p>
+      <form id="loginForm">
+        <label for="adminToken">Admin token</label>
+        <input id="adminToken" type="password" autocomplete="current-password" required placeholder="Enter your configured admin token">
+        <button class="button button-dark full-button" type="submit">CONTINUE TO DASHBOARD →</button>
+      </form>
+      <p class="admin-error" id="loginError" role="alert"></p>
+      <small>Your token stays in this browser session and is sent only to this store.</small>
+    </section>
+
+    <section class="admin-dashboard" id="dashboardPanel" hidden>
+      <div class="admin-title-row">
+        <div><p class="eyebrow">YOUR STORE AT A GLANCE</p><h1>Good to see you.</h1><p>Manage orders, products and the everyday details.</p></div>
+        <button class="button button-outline" id="logoutButton">SIGN OUT</button>
+      </div>
+      <div class="stats-grid" id="statsGrid">
+        <article class="stat-card"><span>TOTAL ORDERS</span><strong id="totalOrders">—</strong><small>All-time orders</small></article>
+        <article class="stat-card"><span>VERIFIED REVENUE</span><strong id="totalRevenue">—</strong><small>Only independently verified payments</small></article>
+        <article class="stat-card"><span>PRODUCTS</span><strong id="totalProducts">—</strong><small>In the active catalog</small></article>
+        <article class="stat-card"><span>PAYMENT PENDING</span><strong id="pendingPayments">—</strong><small>Awaiting settlement checks</small></article>
+      </div>
+      <div class="admin-tabs" role="tablist" aria-label="Admin dashboard sections">
+        <button class="admin-tab active" id="ordersTab" role="tab" aria-selected="true" aria-controls="ordersPanel">Orders</button>
+        <button class="admin-tab" id="productsTab" role="tab" aria-selected="false" aria-controls="productsPanel">Products & stock</button>
+      </div>
+      <section id="ordersPanel" class="admin-panel" role="tabpanel" aria-labelledby="ordersTab">
+        <div class="panel-heading"><div><h2>Recent orders</h2><p>Payment is never verified automatically.</p></div>
+          <div class="panel-tools"><input id="orderSearch" type="search" placeholder="Search order or customer" aria-label="Search orders"><select id="orderFilter" aria-label="Filter orders"><option value="">All statuses</option><option>PAYMENT_PENDING</option><option>PROCESSING</option><option>SHIPPED</option><option>DELIVERED</option><option>CANCELLED</option></select></div>
+        </div>
+        <p class="admin-message" id="orderMessage" role="status"></p>
+        <div class="table-wrap"><table class="orders-table"><thead><tr><th>ORDER / CUSTOMER</th><th>ITEMS</th><th>TOTAL</th><th>PAYMENT</th><th>ORDER STATUS</th><th>UPDATE</th></tr></thead><tbody id="ordersList"></tbody></table></div>
+        <div class="admin-empty" id="ordersEmpty" hidden>No orders match this search.</div>
+      </section>
+      <section id="productsPanel" class="admin-panel" role="tabpanel" aria-labelledby="productsTab" hidden>
+        <div class="panel-heading"><div><h2>Products & stock</h2><p>Approved prices are fixed by single item or set type.</p></div>
+          <button class="button button-dark" id="addProductButton">ADD PRODUCT +</button>
+        </div>
+        <p class="admin-message" id="productMessage" role="status"></p>
+        <div class="product-admin-grid" id="productAdminGrid"></div>
+      </section>
+    </section>
+  </main>
+  <footer class="admin-footer"><span>Trendora store administration</span><a href="/">Return to storefront</a></footer>
+
+  <dialog class="product-form-dialog" id="productDialog" aria-labelledby="productFormTitle">
+    <button class="close-button dialog-close" id="closeProductDialog" aria-label="Close product form">×</button>
+    <form class="product-form" id="productForm">
+      <p class="eyebrow">CATALOG EDITOR</p><h2 id="productFormTitle">Add a product</h2>
+      <input type="hidden" name="id">
+      <label>Product name<input name="name" required minlength="2" maxlength="100"></label>
+      <div class="product-form-row">
+        <label>Category<select name="category" required><option>Women</option><option>Men</option></select></label>
+        <label>Style<select name="style" required><option>Casual</option><option>Ethnic</option></select></label>
+      </div>
+      <div class="product-form-row">
+        <label>Item type<select name="kind" id="productKind" required><option value="single">Single item</option><option value="set">Pair / set</option></select></label>
+        <label>Price<select name="price" id="productPrice" required></select></label>
+      </div>
+      <label>Image URL<input name="image" type="url" required placeholder="https://…"></label>
+      <fieldset class="size-checkboxes"><legend>Available sizes</legend>
+        <label><input type="checkbox" name="sizes" value="S"> S</label>
+        <label><input type="checkbox" name="sizes" value="M"> M</label>
+        <label><input type="checkbox" name="sizes" value="L"> L</label>
+        <label><input type="checkbox" name="sizes" value="XL"> XL</label>
+        <label><input type="checkbox" name="sizes" value="XXL"> XXL</label>
+      </fieldset>
+      <div class="product-form-row">
+        <label>Stock quantity<input name="stock" type="number" min="0" max="100000" required></label>
+        <label>Product label<input name="tag" maxlength="30" placeholder="NEW ARRIVAL"></label>
+      </div>
+      <p class="admin-error" id="productFormError" role="alert"></p>
+      <button class="button button-dark full-button" type="submit" id="saveProductButton">SAVE PRODUCT</button>
+    </form>
+  </dialog>
+  <div class="toast" id="adminToast" role="status" aria-live="polite"></div>
+</body>
+</html>

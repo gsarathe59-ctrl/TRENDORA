@@ -1,0 +1,6 @@
+orders.sqlite3
+.env
+__pycache__/
+.venv/
+data/orders.json
+data/*.tmp

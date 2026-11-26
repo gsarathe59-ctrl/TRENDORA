@@ -1,0 +1,50 @@
+TRENDORA - QUICK START (WINDOWS)
+
+DEFAULT: NODE.JS SERVER
+1. Install Node.js 18 or newer.
+2. Open PowerShell in this project folder.
+3. Set the private admin token and start the backend:
+
+   $env:TRENDORA_ADMIN_TOKEN = "replace-with-a-long-random-secret"
+   npm start
+
+4. Open the storefront: http://127.0.0.1:3000/
+5. Open the admin dashboard: http://127.0.0.1:3000/admin.html
+6. Enter the same admin token in the dashboard.
+
+The Node server has no npm package dependencies. Orders are persisted in
+data\orders.json. Product changes are saved in products.json.
+
+OPTIONAL: FLASK SERVER
+Use this instead of Node if you want SQLite order storage. From this folder:
+
+   py -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   py -m pip install -r requirements.txt
+   $env:TRENDORA_ADMIN_TOKEN = "replace-with-a-long-random-secret"
+   py app.py
+
+Then open http://127.0.0.1:5000/ or http://127.0.0.1:5000/admin.html.
+Flask saves orders in orders.sqlite3. Set TRENDORA_DB to choose another file.
+Both backends share products.json but use different order stores.
+
+CHECKOUT TEST
+- Add an item, choose a size and colour, open the bag, and continue to checkout.
+- Enter a valid Indian mobile number, full address, city, state and six-digit PIN.
+- Submit to see the dynamic UPI payment request and order amount.
+- Payment remains pending until settlement is independently confirmed in the
+  admin dashboard. A QR scan or payment-app redirect does not confirm payment.
+- Cash on Delivery is unavailable.
+
+PRICES
+Single clothing items: Rs 399 or Rs 499.
+Pairs and sets: Rs 699 or Rs 799.
+The backend calculates totals from the server-side product catalog.
+
+PRODUCTION
+This is a local starter. Before public launch, use HTTPS and a trusted payment
+gateway with backend-created payment orders and verified signed webhooks.
+Never mark an order paid based on a client redirect or customer-provided text.
+Do not publish TRENDORA_ADMIN_TOKEN.
+
+See README.md for API details, setup notes and security guidance.
